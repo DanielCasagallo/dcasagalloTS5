@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="dcasagalloS5.Views.vPersona"
+             Title="vPersona">
+
+    <VerticalStackLayout
+        Padding="20"
+        Margin="10">
+
+        <Label 
+            Text="crud de persona"
+            FontSize="20"
+            TextColor="Red"
+            VerticalOptions="Center"
+            HorizontalOptions="Center" />
+
+        <Entry
+            x:Name="txtNombre"
+            Placeholder="Ingrese el nombre" />
+
+        <Grid RowSpacing="10">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <!-- BOTÓN AGREGAR -->
+            <Button
+                x:Name="btnAgregar"
+                Text="Agregar Persona"
+                Grid.Row="0"
+                Grid.Column="0"
+                Clicked="btnAgregar_Clicked" />
+
+            <!-- LABEL STATUS -->
+            <Label
+                x:Name="lblStatus"
+                TextColor="Blue"
+                Grid.Row="1"
+                Grid.Column="0" />
+
+            <!-- BOTÓN LISTAR -->
+            <Button
+                x:Name="btnListar"
+                Text="Listar Personas"
+                Grid.Row="2"
+                Grid.Column="0"
+                Clicked="btnListar_Clicked" />
+
+            <!-- BOTÓN ACTUALIZAR -->
+            <Button
+                x:Name="btnActualizar"
+                Text="Actualizar Persona"
+                Grid.Row="3"
+                Grid.Column="0"
+                Clicked="btnActualizar_Clicked"/>
+
+            <!-- COLLECTION VIEW -->
+            <CollectionView
+                x:Name="listaPersonas"
+                Grid.Row="4">
+
+                <CollectionView.ItemTemplate>
+
+                    <DataTemplate>
+
+                        <Frame
+                            Margin="5"
+                            Padding="10"
+                            BorderColor="Gray">
+
+                            <HorizontalStackLayout Spacing="25">
+
+                                <Label
+                                    Text="{Binding Id}"
+                                    FontAttributes="Bold"
+                                    VerticalTextAlignment="Center"/>
+
+                                <Label
+                                    Text="{Binding Name}"
+                                    FontSize="18"
+                                    WidthRequest="200" 
+                                    VerticalTextAlignment="Center"/>
+
+                                
+                                <!-- BOTON EDITAR -->
+                                <Button
+                                    x:Name="btnEditar"
+                                    Text="Editar"
+                                    BackgroundColor="Orange"
+                                    Clicked="btnEditar_Clicked"
+                                    CommandParameter="{Binding .}" />
+
+                                <!-- BOTON ELIMINAR -->
+                                <Button
+                                    x:Name="btnEliminar"
+                                    Text="Eliminar"
+                                    BackgroundColor="Red"
+                                    TextColor="White"
+                                    Clicked="btnEliminar_Clicked"
+                                    CommandParameter="{Binding .}" />
+
+                            </HorizontalStackLayout>
+
+                        </Frame>
+
+                    </DataTemplate>
+
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </Grid>
+
+    </VerticalStackLayout>
+
+</ContentPage>
